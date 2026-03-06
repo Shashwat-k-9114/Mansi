@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mansi Gupta — Graphic Designer & Illustrator</title>
+  <meta name="description" content="Portfolio of Mansi Gupta — Graphic Designer, Illustrator, and Visual Artist based in New Delhi, India." />
+  <meta property="og:title" content="Mansi Gupta — Graphic Designer & Illustrator" />
+  <meta property="og:description" content="A digital art experience — exploring transformation, identity, and the beauty of becoming." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0608" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/SplitText.min.js"></script>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+/* ============================================================
+   ROOT & RESET
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink:       #0a0608;
+  --paper:     #f5f0ea;
+  --cream:     #ede6dc;
+  --dust:      #c9b99a;
+  --blush:     #d4a5a5;
+  --rose:      #9e5a6a;
+  --gold:      #c8a96e;
+  --sage:      #7a8c78;
+  --mist:      #e8e0d5;
+  --shadow:    rgba(10,6,8,0.08);
+
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-fell:    'IM Fell English', Georgia, serif;
+  --ff-body:    'Jost', sans-serif;
+
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:   cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+}
+
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--ff-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+::selection { background: var(--rose); color: var(--paper); }
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+#cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s var(--ease-out), height 0.3s var(--ease-out), background 0.3s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(200,169,110,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s var(--ease-out), width 0.4s var(--ease-out), height 0.4s var(--ease-out);
+}
+body:hover #cursor { opacity: 1; }
+a:hover ~ #cursor, button:hover ~ #cursor { transform: translate(-50%,-50%) scale(2.5); }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+
+/* ============================================================
+   HAMBURGER MENU STYLES
+   ============================================================ */
+.nav-toggle.active span:nth-child(1){
+  transform: rotate(45deg) translate(10px, 10px);
+}
+
+.nav-toggle.active span:nth-child(2){
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3){
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+.nav-toggle span{
+  transition: all 0.3s ease;
+}
+
+/* Mobile navbar padding */
+@media (max-width: 1024px){
+  #navbar{
+    padding: 1.2rem 2rem;
+  }
+}
+
+@media (max-width: 768px){
+  #navbar{
+    padding: 1rem 1.5rem;
+  }
+}
+
+@media (max-width:768px){
+
+.hero-name{
+  font-size:3rem;
+}
+
+.hero-tagline{
+  font-size:.95rem;
+}
+
+.hero-scroll-indicator{
+  display:none;
+}
+
+}
+.masonry-grid {
+  columns: 3;
+  width: 100%;\n  box-sizing: border-box;
+}
+
+.masonry-grid {
+  column-count: 3;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1440px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 1024px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .masonry-grid {
+    column-count: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .masonry-grid {
+    column-count: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .featured-piece {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  
+  .featured-piece:nth-child(even) { 
+    direction: ltr; 
+  }
+  
+  .featured-info {
+    padding: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .featured-piece {
+    grid-template-columns: 1fr;
+  }
+  
+  .featured-info {
+    padding: 2rem;
+  }
+  
+  .featured-num {
+    font-size: 3rem;
+  }
+  
+  .featured-art-decor {
+    font-size: 5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .featured-piece {
+    grid-template-columns: 1fr;
+  }
+  
+  .featured-info {
+    padding: 1.5rem;
+  }
+  
+  .featured-title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .service-card {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    border: none;
+  }
+  
+  .service-card {
+    padding: 1.5rem;
+    border: 1px solid rgba(200,169,110,0.1);
+    border-right: none !important;
+    margin-bottom: 1px;
+  }
+}
+
+@media (max-width: 1024px) {
+  #contact {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #contact {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 8rem 2rem;
+  }
+  
+  .contact-email {
+    font-size: 1.6rem;
+  }
+  
+  .contact-form {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  #contact {
+    padding: 4rem 1.5rem;
+  }
+  
+  .contact-email {
+    font-size: 1.2rem;
+  }
+}
+
+#navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:2000;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:1.8rem 4rem;
+
+  background:rgba(10,6,8,0.55);
+  backdrop-filter:blur(12px);
+
+  border-bottom:1px solid rgba(200,169,110,0.08);
+
+  transition:all .35s ease;
+}
+
+#navbar.scrolled{
+  padding:1rem 4rem;
+  background:rgba(10,6,8,0.85);
+}
+
+.logo{
+  font-family:var(--ff-display);
+  font-size:1.1rem;
+  letter-spacing:.15em;
+  text-decoration:none;
+  color:var(--paper);
+}
+
+#nav-menu{
+  display:flex;
+  gap:2.5rem;
+  list-style:none;
+}
+
+#nav-menu a{
+  font-size:.7rem;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--paper);
+  position:relative;
+}
+
+/* underline animation */
+
+#nav-menu a::after{
+  content:"";
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  width:0;
+  height:1px;
+  background:var(--gold);
+  transition:width .35s ease;
+}
+
+#nav-menu a:hover::after{
+  width:100%;
+}
+
+#nav-menu a.active{
+  color:var(--gold);
+}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  z-index: 2001;
+}
+
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--paper);
+  display: block;
+}
+
+/* Mobile menu styles */
+@media (max-width: 1024px) {
+  .nav-toggle {
+    display: flex;
+  }
+  
+  #nav-menu {
+    display: none;
+  }
+  
+  #nav-menu.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+  
+  #navbar {
+    z-index: 2000;
+  }
+  
+  #nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 100%;
+    max-width: 320px;
+    background: rgba(10, 6, 8, 0.98);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    padding: 80px 2rem 2rem;
+    gap: 1rem;
+    list-style: none;
+    overflow-y: auto;
+    transition: right 0.4s var(--ease-out);
+    z-index: 1999;
+    border-left: 1px solid rgba(200, 169, 110, 0.1);
+  }
+  
+  #nav-menu.open {
+    right: 0;
+  }
+  
+  #nav-menu li {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(200, 169, 110, 0.08);
+  }
+  
+  #nav-menu a {
+    font-size: 0.9rem;
+    display: block;
+    padding: 0.5rem 0;
+    letter-spacing: 0.2em;
+  }
+  
+  #nav-menu a::after {
+    display: none;
+  }
+  
+  #nav-menu a:hover {
+    color: var(--gold);
+  }
+}
+
+@media (max-width: 480px) {
+  #navbar {
+    padding: 1rem 1.2rem;
+  }
+  
+  .logo {
+    font-size: 0.9rem;
+  }
+  
+  #nav-menu {
+    max-width: 280px;
+    padding: 70px 1.5rem 1.5rem;
+  }
+  
+  #nav-menu li {
+    padding: 0.8rem 0;
+  }
+  
+  #nav-menu a {
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero {
+  position: relative;
+  height: 100vh; min-height: 700px;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+#hero-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+.hero-content {
+  position: relative; z-index: 10;
+  padding: 0 4rem 6rem;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-family: var(--ff-body);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+}
+.hero-name {
+  font-family: var(--ff-display);
+  font-size: clamp(4.5rem, 10vw, 10rem);
+  font-weight: 300;
+  line-height: 0.9;
+  color: var(--paper);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--dust);
+}
+.hero-tagline {
+  font-family: var(--ff-fell);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-style: italic;
+  color: var(--dust);
+  max-width: 520px;
+  margin-bottom: 3rem;
+  opacity: 0;
+  line-height: 1.6;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 1rem;
+  font-family: var(--ff-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-decoration: none;
+  opacity: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--gold);
+  transition: color 0.3s, gap 0.4s var(--ease-out);
+}
+.hero-cta:hover { color: var(--gold); gap: 1.5rem; }
+.hero-scroll-indicator {
+  position: absolute; right: 4rem; bottom: 4rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  z-index: 10;
+  opacity: 0;
+}
+.hero-scroll-indicator span {
+  font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--dust); writing-mode: vertical-rl;
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ============================================================
+   SECTION SHARED
+   ============================================================ */
+section { position: relative; }
+.section-label {
+  font-family: var(--ff-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2.8rem, 6vw, 6rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--paper);
+}
+.section-title em { font-style: italic; color: var(--dust); }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+#about {
+  background: var(--ink);
+  padding: 14rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+@media (max-width: 1024px) {
+  #about {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    padding: 10rem 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #about {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 8rem 2rem;
+  }
+  
+  .about-stats {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #about {
+    padding: 4rem 1.5rem;
+  }
+  
+  .about-quote {
+    font-size: 1.3rem;
+    padding-left: 1.5rem;
+  }
+  
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.about-visual {
+  position: relative;
+}
+.about-portrait {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.portrait-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #2a1e22 0%, #1a1015 40%, #2e1f28 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.portrait-silhouette {
+  opacity: 0.15;
+  font-size: 12rem;
+  color: var(--dust);
+}
+.about-portrait::after {
+  content: '';
+  position: absolute; inset: 0;
+  border: 1px solid rgba(200,169,110,0.2);
+  pointer-events: none;
+}
+.about-portrait-frame {
+  position: absolute;
+  top: -2rem; left: -2rem; right: 2rem; bottom: 2rem;
+  border: 1px solid rgba(200,169,110,0.15);
+  pointer-events: none;
+}
+.about-butterfly {
+  position: absolute; top: 2rem; right: -3rem;
+  font-size: 5rem;
+  opacity: 0.06;
+  transform: rotate(15deg);
+  color: var(--gold);
+}
+.about-text { padding: 2rem 0; }
+.about-quote {
+  font-family: var(--ff-fell);
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-style: italic;
+  color: var(--dust);
+  line-height: 1.4;
+  margin-bottom: 2.5rem;
+  border-left: 2px solid var(--gold);
+  padding-left: 2rem;
+}
+.about-bio {
+  font-size: 0.9rem;
+  color: rgba(245,240,234,0.7);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+.about-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; margin-top: 3rem;
+  border-top: 1px solid rgba(200,169,110,0.15);
+  padding-top: 2.5rem;
+}
+.stat-num {
+  font-family: var(--ff-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dust);
+  margin-top: 0.4rem;
+  display: block;
+}
+
+/* ============================================================
+   PHILOSOPHY STRIP
+   ============================================================ */
+#philosophy {
+  background: var(--rose);
+  padding: 6rem 4rem;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  #philosophy {
+    padding: 4rem 2rem;
+  }
+  
+  .philosophy-marquee span {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #philosophy {
+    padding: 1.5rem;
+  }
+  
+  .philosophy-marquee {
+    gap: 0.8rem;
+  }
+  
+  .philosophy-marquee span {
+    font-size: 0.75rem;
+  }
+}
+.philosophy-marquee {
+  display: flex;
+  gap: 4rem;
+  white-space: nowrap;
+  animation: marquee 25s linear infinite;
+  overflow: hidden;
+  width: 100%;
+}
+.philosophy-marquee span {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--paper);
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+.philosophy-marquee .dot {
+  color: var(--ink);
+  font-style: normal;
+  opacity: 0.4;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   PORTFOLIO
+   ============================================================ */
+#portfolio {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 12rem 4rem;
+  overflow-x: hidden;
+}
+
+@media (max-width: 1024px) {
+  #portfolio {
+    padding: 10rem 2rem;
+  }
+  
+  .gallery-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .gallery-intro {
+    text-align: left;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #portfolio {
+    padding: 8rem 2rem;
+  }
+  
+  .gallery-header {
+    margin-bottom: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #portfolio {
+    padding: 4rem 1.5rem;
+  }
+}
+#portfolio .section-title { color: var(--ink); }
+#portfolio .section-label { color: var(--rose); }
+.gallery-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 5rem;
+}
+.gallery-intro {
+  font-size: 0.85rem;
+  color: rgba(10,6,8,0.5);
+  max-width: 320px;
+  text-align: right;
+  line-height: 1.7;
+}
+.masonry-grid {
+  columns: 3;
+  column-gap: 1.5rem;
+}
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  group: true;
+}
+.gallery-item-inner {
+  position: relative;
+  overflow: hidden;
+}
+.gallery-artwork {
+  width: 100%;
+  display: block;
+  transition: transform 0.7s var(--ease-out);
+}
+.gallery-item:hover .gallery-artwork { transform: scale(1.04); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,6,8,0.85) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.5rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-item-title {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--paper);
+}
+.gallery-item-meta {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dust);
+  margin-top: 0.3rem;
+}
+/* Artwork placeholder colors */
+.art-0 { background: linear-gradient(135deg, #2a1e22 0%, #4a2535 100%); }
+.art-1 { background: linear-gradient(135deg, #1a2030 0%, #2d3a50 100%); }
+.art-2 { background: linear-gradient(135deg, #1e2a1e 0%, #2d4a30 100%); }
+.art-3 { background: linear-gradient(135deg, #2a2a1e 0%, #4a4520 100%); }
+.art-4 { background: linear-gradient(135deg, #2a1e2a 0%, #4a2545 100%); }
+.art-5 { background: linear-gradient(135deg, #1e1e2a 0%, #302040 100%); }
+.art-6 { background: linear-gradient(135deg, #2a1a18 0%, #4a2520 100%); }
+.art-7 { background: linear-gradient(135deg, #182a20 0%, #254a35 100%); }
+.art-placeholder {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.art-placeholder-icon {
+  opacity: 0.08;
+  font-size: 5rem;
+  color: var(--paper);
+  position: absolute;
+}
+.art-placeholder-text {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: rgba(245,240,234,0.15);
+  text-align: center;
+  padding: 2rem;
+  position: relative; z-index: 1;
+}
+
+/* ============================================================
+   FEATURED WORK
+   ============================================================ */
+#featured {
+  background: var(--ink);
+  padding: 12rem 0;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  #featured {
+    padding: 8rem 0;
+  }
+  
+  .featured-header {
+    padding: 0 2rem;
+    margin-bottom: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #featured {
+    padding: 4rem 0;
+  }
+  
+  .featured-header {
+    padding: 0 1.5rem;
+  }
+}
+.featured-header {
+  padding: 0 4rem;
+  margin-bottom: 6rem;
+}
+.featured-piece {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+  margin-bottom: 2px;
+}
+.featured-piece:nth-child(even) { direction: rtl; }
+.featured-piece:nth-child(even) > * { direction: ltr; }
+.featured-art {
+  position: relative; overflow: hidden;
+}
+.featured-art-bg {
+  width: 100%; height: 100%;
+  min-height: 60vh;
+  position: relative;
+}
+.featured-art-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(45deg, rgba(10,6,8,0.4), transparent);
+}
+.chrysalis-bg { background: linear-gradient(135deg, #1a0f12, #3a1e28, #2a1530, #1a0f15); }
+.zine-bg      { background: linear-gradient(135deg, #0f1525, #1a2540, #102030, #0f1a25); }
+.valkyrie-bg  { background: linear-gradient(135deg, #1a1225, #2a1a3a, #1a1530, #201025); }
+.featured-art-label {
+  position: absolute; top: 2rem; left: 2rem;
+  font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold);
+  z-index: 2;
+}
+.featured-art-decor {
+  position: absolute; bottom: 2rem; right: 2rem;
+  font-family: var(--ff-display);
+  font-size: 8rem; line-height: 1;
+  font-weight: 300;
+  color: rgba(245,240,234,0.04);
+  z-index: 1;
+}
+.featured-info {
+  background: #0d0a0b;
+  padding: 6rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.featured-num {
+  font-family: var(--ff-display);
+  font-size: 5rem;
+  font-weight: 300;
+  color: rgba(200,169,110,0.1);
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+.featured-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 300;
+  color: var(--paper);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.featured-title em { font-style: italic; color: var(--dust); }
+.featured-desc {
+  font-size: 0.88rem;
+  color: rgba(245,240,234,0.6);
+  line-height: 1.9;
+  margin-bottom: 2.5rem;
+  max-width: 400px;
+}
+.featured-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose);
+  border: 1px solid var(--rose);
+  padding: 0.4rem 1rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ============================================================
+   CHRYSALIS SECTION (Special)
+   ============================================================ */
+#chrysalis {
+  background: var(--ink);
+  padding: 14rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  #chrysalis {
+    padding: 10rem 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #chrysalis {
+    padding: 8rem 2rem;
+  }
+  
+  .chrysalis-triptych {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .triptych-panel {
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  #chrysalis {
+    padding: 4rem 1.5rem;
+  }
+  
+  .chrysalis-title {
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+  
+  .chrysalis-triptych {
+    grid-template-columns: 1fr;
+  }
+}
+.chrysalis-bg-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--ff-display);
+  font-size: 25vw;
+  font-weight: 300;
+  color: rgba(245,240,234,0.02);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.chrysalis-content { position: relative; z-index: 2; }
+.chrysalis-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+.chrysalis-title {
+  font-family: var(--ff-display);
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 300;
+  color: var(--paper);
+  line-height: 0.9;
+  margin-bottom: 3rem;
+}
+.chrysalis-title em { font-style: italic; color: var(--rose); }
+.chrysalis-text {
+  font-family: var(--ff-fell);
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-style: italic;
+  color: var(--dust);
+  max-width: 680px;
+  margin: 0 auto 4rem;
+  line-height: 1.8;
+}
+.chrysalis-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  max-width: 900px;
+  margin: 4rem auto 0;
+}
+.triptych-panel {
+  aspect-ratio: 2/3;
+  position: relative;
+  overflow: hidden;
+}
+.triptych-panel-bg {
+  width: 100%; height: 100%;
+}
+.tp-1 { background: linear-gradient(160deg, #1a0f12, #3a1828, #201018); }
+.tp-2 { background: linear-gradient(160deg, #0f1215, #1e2535, #151520); }
+.tp-3 { background: linear-gradient(160deg, #1a1225, #2d1a3a, #181220); }
+.triptych-label {
+  position: absolute; bottom: 1.5rem; left: 0; right: 0;
+  text-align: center;
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(245,240,234,0.5);
+}
+.triptych-num {
+  position: absolute; top: 1.2rem; left: 1.5rem;
+  font-size: 0.6rem; letter-spacing: 0.3em;
+  color: var(--gold); text-transform: uppercase;
+}
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+#process {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 12rem 4rem;
+  overflow-x: hidden;
+}
+#process .section-title { color: var(--ink); }
+#process .section-label { color: var(--rose); }
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3rem;
+  margin-top: 6rem;
+}
+
+@media (max-width: 1024px) {
+  #process {
+    padding: 10rem 3rem;
+  }
+  
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #process {
+    padding: 8rem 2rem;
+  }
+  
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .process-step {
+    padding-top: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #process {
+    padding: 4rem 1.5rem;
+  }
+  
+  .process-step-title {
+    font-size: 1.3rem;
+  }
+}
+.process-step {
+  position: relative;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(10,6,8,0.15);
+}
+.process-step::before {
+  content: attr(data-num);
+  position: absolute; top: -0.5rem;
+  font-family: var(--ff-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--rose);
+  background: var(--cream);
+  padding-right: 0.5rem;
+}
+.process-step-title {
+  font-family: var(--ff-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.process-step-title em { font-style: italic; }
+.process-step-text {
+  font-size: 0.82rem;
+  color: rgba(10,6,8,0.6);
+  line-height: 1.8;
+}
+.process-icon {
+  font-size: 1.2rem;
+  color: var(--rose);
+  margin-bottom: 1.2rem;
+}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+#services {
+  background: var(--ink);
+  padding: 12rem 4rem;
+  overflow-x: hidden;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 6rem;
+  border: 1px solid rgba(200,169,110,0.1);
+}
+.service-card {
+  padding: 3.5rem;
+  border-right: 1px solid rgba(200,169,110,0.1);
+  transition: background 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 0;
+  background: linear-gradient(to top, rgba(158,90,106,0.08), transparent);
+  transition: height 0.5s var(--ease-out);
+}
+.service-card:hover::before { height: 100%; }
+.service-card:last-child { border-right: none; }
+.service-icon {
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+.service-title {
+  font-family: var(--ff-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--paper);
+  margin-bottom: 1rem;
+}
+.service-title em { font-style: italic; }
+.service-desc {
+  font-size: 0.82rem;
+  color: rgba(245,240,234,0.5);
+  line-height: 1.8;
+}
+.service-list {
+  list-style: none;
+  margin-top: 1.5rem;
+}
+.service-list li {
+  font-size: 0.75rem;
+  color: rgba(245,240,234,0.4);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(245,240,234,0.05);
+  display: flex; align-items: center; gap: 0.7rem;
+  letter-spacing: 0.05em;
+}
+.service-list li i { color: var(--rose); font-size: 0.6rem; }
+
+/* ============================================================
+   EXHIBITIONS
+   ============================================================ */
+#exhibitions {
+  background: var(--ink);
+  padding: 12rem 4rem;
+  border-top: 1px solid rgba(200,169,110,0.1);
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  #exhibitions {
+    padding: 8rem 2rem;
+  }
+  
+  .timeline {
+    padding-left: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #exhibitions {
+    padding: 4rem 1.5rem;
+  }
+  
+  .timeline {
+    padding-left: 1.5rem;
+  }
+  
+  .timeline-item {
+    padding-left: 2rem;
+  }
+  
+  .timeline-item::before {
+    left: -2rem;
+  }
+  
+  .timeline-title {
+    font-size: 1.3rem;
+  }
+}
+.timeline {
+  margin-top: 5rem;
+  position: relative;
+  padding-left: 3rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 4rem;
+  padding-left: 3rem;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute; left: -3rem; top: 0.3rem;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1px solid var(--ink);
+  box-shadow: 0 0 0 3px rgba(200,169,110,0.2);
+}
+.timeline-date {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.timeline-title {
+  font-family: var(--ff-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--paper);
+  margin-bottom: 0.4rem;
+}
+.timeline-title em { font-style: italic; }
+.timeline-venue {
+  font-size: 0.78rem;
+  color: var(--dust);
+  letter-spacing: 0.05em;
+}
+.timeline-desc {
+  font-size: 0.82rem;
+  color: rgba(245,240,234,0.5);
+  line-height: 1.7;
+  margin-top: 0.7rem;
+  max-width: 560px;
+}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+#skills {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8rem 4rem;
+  overflow-x: hidden;
+}
+#skills .section-title { color: var(--ink); }
+#skills .section-label { color: var(--rose); }
+
+@media (max-width: 768px) {
+  #skills {
+    padding: 6rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #skills {
+    padding: 4rem 1.5rem;
+  }
+}
+.skills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 4rem;
+}
+.skill-pill {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border: 1px solid rgba(10,6,8,0.2);
+  padding: 0.6rem 1.4rem;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.skill-pill:hover {
+  background: var(--rose);
+  color: var(--paper);
+  border-color: var(--rose);
+}
+.skill-pill.highlight {
+  background: var(--ink);
+  color: var(--gold);
+  border-color: var(--ink);
+}
+
+/* ============================================================
+   TESTIMONIAL / QUOTE
+   ============================================================ */
+#testimonials {
+  background: var(--rose);
+  padding: 10rem 4rem;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  #testimonials {
+    padding: 6rem 2rem;
+  }
+  
+  .testimonial-quote {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  #testimonials {
+    padding: 4rem 1.5rem;
+  }
+  
+  .testimonial-quote {
+    font-size: 1.3rem;
+  }
+}
+.testimonial-quote {
+  font-family: var(--ff-display);
+  font-size: clamp(1.8rem, 4vw, 4rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--paper);
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  line-height: 1.3;
+}
+.testimonial-attr {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(245,240,234,0.6);
+}
+.testimonial-attr span { color: var(--paper); }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact {
+  background: var(--ink);
+  padding: 12rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: center;
+  overflow-x: hidden;
+}
+.contact-info { }
+.contact-email {
+  font-family: var(--ff-display);
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  font-weight: 300;
+  color: var(--paper);
+  text-decoration: none;
+  display: block;
+  margin: 2rem 0 3rem;
+  transition: color 0.3s;
+}
+.contact-email:hover { color: var(--gold); }
+.contact-socials {
+  display: flex; gap: 1.5rem; margin-top: 2rem;
+}
+.social-link {
+  width: 44px; height: 44px;
+  border: 1px solid rgba(245,240,234,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--dust);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.social-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(200,169,110,0.05);
+}
+.contact-form { }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(245,240,234,0.15);
+  padding: 0.7rem 0;
+  color: var(--paper);
+  font-family: var(--ff-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  transition: border-color 0.3s;
+  outline: none;
+  resize: none;
+}
+.form-group input:focus,
+.form-group textarea:focus { border-bottom-color: var(--gold); }
+.form-group textarea { height: 100px; }
+.form-submit {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--ff-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  cursor: none;
+  transition: background 0.3s, color 0.3s;
+  margin-top: 0.5rem;
+}
+.form-submit:hover { background: var(--gold); color: var(--ink); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #050305;
+  padding: 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(200,169,110,0.1);
+}
+
+@media (max-width: 768px) {
+  footer {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+    text-align: center;
+  }
+  
+  .footer-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    padding: 1.5rem;
+  }
+  
+  .footer-logo {
+    font-size: 1rem;
+  }
+  
+  .footer-nav {
+    gap: 1rem;
+  }
+}
+.footer-logo {
+  font-family: var(--ff-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--dust);
+  letter-spacing: 0.1em;
+}
+.footer-nav {
+  display: flex; gap: 2rem; list-style: none;
+}
+.footer-nav a {
+  font-size: 0.65rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(245,240,234,0.3);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-nav a:hover { color: var(--gold); }
+.footer-copy {
+  font-size: 0.65rem;
+  color: rgba(245,240,234,0.2);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   BUTTERFLY CANVAS OVERLAY
+   ============================================================ */
+#butterfly-canvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 500;
+  opacity: 0.6;
+}
+
+/* ============================================================
+   PAGE LOADER
+   ============================================================ */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--ink);
+  z-index: 9000;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
+}
+.loader-name {
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--dust);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+.loader-name span { display: inline-block; }
+.loader-bar-wrap {
+  width: 200px; height: 1px;
+  background: rgba(245,240,234,0.1);
+  position: relative;
+}
+.loader-bar {
+  height: 100%;
+  background: linear-gradient(to right, var(--rose), var(--gold));
+  width: 0%;
+  transition: width 1.8s var(--ease-out);
+}
+.loader-pct {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(40px); }
+.reveal-left { opacity: 0; transform: translateX(-40px); }
+.reveal-right { opacity: 0; transform: translateX(40px); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  nav { padding: 1.5rem 2rem; }
+  nav ul { gap: 1.5rem; }
+  #about { grid-template-columns: 1fr; gap: 4rem; padding: 8rem 2rem; }
+  #contact { grid-template-columns: 1fr; gap: 4rem; padding: 8rem 2rem; }
+  .featured-piece { grid-template-columns: 1fr; }
+  .featured-piece:nth-child(even) { direction: ltr; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .masonry-grid { columns: 2; }
+  .hero-content { padding: 0 2rem 4rem; }
+}
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  .hero-content { padding: 0 1.5rem 4rem; }
+  #portfolio, #process, #exhibitions, #services, #skills, #testimonials { padding: 6rem 1.5rem; }
+  #chrysalis { padding: 8rem 1.5rem; }
+  #featured { padding: 6rem 0; }
+  .featured-info { padding: 3rem 1.5rem; }
+  .chrysalis-triptych { grid-template-columns: repeat(3, 1fr); }
+  .about-stats { grid-template-columns: repeat(3, 1fr); }
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .footer-nav { flex-wrap: wrap; justify-content: center; }
+  .masonry-grid { columns: 1; }
+  .process-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">
+    <span>Mansi Gupta</span>
+  </div>
+  <div class="loader-bar-wrap">
+    <div class="loader-bar" id="loader-bar"></div>
+  </div>
+  <div class="loader-pct" id="loader-pct">0</div>
+</div>
+
+<!-- BUTTERFLY CANVAS -->
+<canvas id="butterfly-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+
+  <a href="#hero" class="logo">MG</a>
+
+  <div class="nav-toggle" id="nav-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul id="nav-menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Works</a></li>
+    <li><a href="#chrysalis">Collections</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero" aria-label="Hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Graphic Designer &amp; Illustrator — New Delhi</div>
+    <h1 class="hero-name">Mansi<br /><em>Gupta</em></h1>
+    <p class="hero-tagline">Between what was and what becomes, there lives a moment of exquisite transformation — that is where art begins.</p>
+    <a href="#portfolio" class="hero-cta" aria-label="Explore portfolio">
+      Explore the work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about" aria-labelledby="about-title">
+  <div class="about-visual reveal-left">
+    <div class="about-portrait-frame" aria-hidden="true"></div>
+    <div class="about-portrait">
+      <div class="portrait-placeholder">
+        <i class="fa-solid fa-user portrait-silhouette" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="about-butterfly" aria-hidden="true">
+      <i class="fa-solid fa-bugs"></i>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <div class="section-label" aria-hidden="true">The Artist</div>
+    <h2 class="section-title reveal" id="about-title">A mind that<br /><em>sees in form,</em><br />colour &amp; story.</h2>
+    <blockquote class="about-quote reveal">
+      "Art is not what I make — it is what I become in the making of it."
+    </blockquote>
+    <p class="about-bio reveal">
+      Mansi Gupta is a visual artist and graphic designer based in New Delhi, currently pursuing a Bachelor of Science in Animation, Interactive Technology, and Visual Effects at the Birla Institute of Technology, Mesra. Her practice spans illustration, branding, motion graphics, and fine art — united by a singular curiosity about what lies at the threshold of change.
+    </p>
+    <p class="about-bio reveal">
+      As the organiser, licensee, and design head behind TEDxBIT Noida, she orchestrated an entire visual identity for one of India's most celebrated ideas conferences. As a graphic design intern at Gameskraft, she shaped brand ecosystems reaching millions. And as a painter, she exhibited at Stainless Gallery and Lokayata Art Gallery, where her work stopped strangers and made them feel something they could not name.
+    </p>
+    <p class="about-bio reveal">
+      She has participated in international zine fests, led creative direction for live events, and earned her place at the table of serious artists — all before her twenties. Her work is quiet in its confidence and vast in its ambition.
+    </p>
+    <div class="about-stats">
+      <div class="reveal">
+        <span class="stat-num">3+</span>
+        <span class="stat-label">Exhibitions</span>
+      </div>
+      <div class="reveal">
+        <span class="stat-num">682</span>
+        <span class="stat-label">Followers</span>
+      </div>
+      <div class="reveal">
+        <span class="stat-num">23+</span>
+        <span class="stat-label">Skills</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PHILOSOPHY STRIP
+     ============================================================ -->
+<div id="philosophy" aria-hidden="true">
+  <div class="philosophy-marquee" id="marquee">
+    <span>Transformation</span><span class="dot">/</span>
+    <span>Identity</span><span class="dot">/</span>
+    <span>Becoming</span><span class="dot">/</span>
+    <span>Quiet Growth</span><span class="dot">/</span>
+    <span>Visual Storytelling</span><span class="dot">/</span>
+    <span>The Chrysalis Moment</span><span class="dot">/</span>
+    <span>Digital Art</span><span class="dot">/</span>
+    <span>Illustration</span><span class="dot">/</span>
+    <span>Transformation</span><span class="dot">/</span>
+    <span>Identity</span><span class="dot">/</span>
+    <span>Becoming</span><span class="dot">/</span>
+    <span>Quiet Growth</span><span class="dot">/</span>
+    <span>Visual Storytelling</span><span class="dot">/</span>
+    <span>The Chrysalis Moment</span><span class="dot">/</span>
+    <span>Digital Art</span><span class="dot">/</span>
+    <span>Illustration</span><span class="dot">/</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     PORTFOLIO
+     ============================================================ -->
+<section id="portfolio" aria-labelledby="portfolio-title">
+  <div class="gallery-header">
+    <div>
+      <div class="section-label">Selected Works</div>
+      <h2 class="section-title reveal" id="portfolio-title">The<br /><em>Gallery</em></h2>
+    </div>
+    <p class="gallery-intro reveal-right">A collection spanning fine art, illustration, digital painting, branding and visual identity — each piece a chapter in an ongoing conversation with form.</p>
+  </div>
+
+  <div class="masonry-grid" role="list">
+
+    <article class="gallery-item reveal" role="listitem">
+      <div class="gallery-item-inner">
+        <div class="art-placeholder art-0" style="height:380px;" aria-label="Valkyrie — Digital Portrait">
+          <i class="fa-solid fa-crown art-placeholder-icon" aria-hidden="true"></i>
+          <span class="art-placeholder-text">Valkyrie — Digital Portrait 2023</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-item-title">Valkyrie</div>
+          <div class="gallery-item-meta">Digital Art &nbsp;·&nbsp; 2023</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-item reveal" role="listitem">
+      <div class="gallery-item-inner">
+        <div class="art-placeholder art-1" style="height:260px;" aria-label="Cloud Studies — Digital Painting">
+          <i class="fa-solid fa-cloud art-placeholder-icon" aria-hidden="true"></i>
+          <span class="art-placeholder-text">Cloud Studies</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-item-title">Cloud Studies</div>
+          <div class="gallery-item-meta">Digital Painting &nbsp;·&nbsp; 2024</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-item reveal" role="listitem">
+      <div class="gallery-item-inner">
+        <div class="art-placeholder art-2" style="height:300px;" aria-label="Chrysalis I — Oil on Canvas">
+          <i class="fa-solid fa-seedling art-placeholder-icon" aria-hidden="true"></i>
+          <span class="art-placeholder-text">Chrysalis I — Becoming</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-item-title">Chrysalis I</div>
+          <div class="gallery-item-meta">Oil on Canvas &nbsp;·&nbsp; 2025</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-item reveal" role="listitem">
+      <div class="gallery-item-inner">
+        <div class="art-placeholder art-3" style="height:220px;" aria-label="Stargazing Zine — Illustration">
+          <i class="fa-solid fa-star art-placeholder-icon" aria-hidden="true"></i>
+          <span class="art-placeholder-text">Cosmic Cat Stargazing Zine</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-item-title">Stargazing Zine</div>
+          <div class="gallery-item-meta">Illustration &nbsp;·&nbsp; 2024</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-item reveal" role="listitem">
+      <div class="gallery-item-inner">
+        <div class="art-placeholder art-4" style="height:400px;" aria-label="Chrysalis II — The Pause">
+          <i class="fa-solid fa-circle-half-stroke art-placeholder-icon" aria-hidden="true"></i>
+          <span class="art-placeholder-text">Chrysalis II — The Pause</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-item-title">Chrysalis II</div>
+          <div class="gallery-item-meta">Oil on Canvas &nbsp;·&nbsp; 2025</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-item reveal" role="listitem">
+      <div class="gallery-item-inner">
+        <div class="art-placeholder art-5" style="height:280px;" aria-label="TEDx Visual Identity — Brand Design">
+          <i class="fa-solid fa-palette art-placeholder-icon" aria-hidden="true"></i>
+          <span class="art-placeholder-text">TEDxBIT Noida Visual Identity</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-item-title">TEDxBIT Noida</div>
+          <div class="gallery-item-meta">Brand Design &nbsp;·&nbsp; 2025</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-item reveal" role="listitem">
+      <div class="gallery-item-inner">
+        <div class="art-placeholder art-6" style="height:340px;" aria-label="Chrysalis III — Emergence">
+          <i class="fa-solid fa-bugs art-placeholder-icon" aria-hidden="true"></i>
+          <span class="art-placeholder-text">Chrysalis III — Emergence</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-item-title">Chrysalis III</div>
+          <div class="gallery-item-meta">Oil on Canvas &nbsp;·&nbsp; 2025</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="gallery-item reveal" role="listitem">
+      <div class="gallery-item-inner">
+        <div class="art-placeholder art-7" style="height:260px;" aria-label="Gameskraft Social Campaigns">
+          <i class="fa-solid fa-gamepad art-placeholder-icon" aria-hidden="true"></i>
+          <span class="art-placeholder-text">Gameskraft Social Campaigns</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-item-title">Brand Campaigns</div>
+          <div class="gallery-item-meta">Graphic Design &nbsp;·&nbsp; 2024</div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     CHRYSALIS COLLECTION (FEATURED)
+     ============================================================ -->
+<section id="chrysalis" aria-labelledby="chrysalis-title">
+  <div class="chrysalis-bg-text" aria-hidden="true">Chrysalis</div>
+  <div class="chrysalis-content">
+    <div class="chrysalis-eyebrow">Signature Collection</div>
+    <h2 class="chrysalis-title reveal" id="chrysalis-title">The<br /><em>Chrysalis</em><br />Collection</h2>
+    <p class="chrysalis-text reveal">
+      A three-part painting series exploring transformation, becoming, and quiet growth. The chrysalis holds a secret — it is neither what it was nor yet what it will be. In that suspended pause, something irreversible and magnificent is taking shape.
+    </p>
+    <p class="chrysalis-text reveal" style="font-size:0.8rem; font-family:var(--ff-body); font-style:normal; opacity:0.6;">
+      Exhibited at Stainless Gallery, New Delhi — January 24–25, 2025
+    </p>
+
+    <div class="chrysalis-triptych" role="list" aria-label="Chrysalis Collection Triptych">
+      <div class="triptych-panel reveal" role="listitem">
+        <div class="triptych-panel-bg tp-1">
+          <span class="triptych-num">I / III</span>
+          <span class="triptych-label">Becoming</span>
+        </div>
+      </div>
+      <div class="triptych-panel reveal" role="listitem">
+        <div class="triptych-panel-bg tp-2">
+          <span class="triptych-num">II / III</span>
+          <span class="triptych-label">The Pause</span>
+        </div>
+      </div>
+      <div class="triptych-panel reveal" role="listitem">
+        <div class="triptych-panel-bg tp-3">
+          <span class="triptych-num">III / III</span>
+          <span class="triptych-label">Emergence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED WORK
+     ============================================================ -->
+<section id="featured" aria-label="Featured Works">
+  <div class="featured-header">
+    <div class="section-label">Featured</div>
+    <h2 class="section-title reveal">Selected<br /><em>Highlights</em></h2>
+  </div>
+
+  <div class="featured-piece">
+    <div class="featured-art">
+      <div class="featured-art-bg chrysalis-bg">
+        <span class="featured-art-label">Fine Art</span>
+        <div class="featured-art-decor" aria-hidden="true">I</div>
+      </div>
+    </div>
+    <div class="featured-info">
+      <div class="featured-num" aria-hidden="true">01</div>
+      <h3 class="featured-title reveal">The <em>Chrysalis</em><br />Collection</h3>
+      <p class="featured-desc reveal">A meditative triptych exhibited at Stainless Gallery, exploring the in-between — that transformative state where the caterpillar ceases to be one thing and begins the slow, silent work of becoming another. Painted in oils, the works hold silence as their primary language.</p>
+      <div>
+        <span class="featured-tag">Oil on Canvas</span>
+        <span class="featured-tag">Exhibited</span>
+        <span class="featured-tag">2025</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="featured-piece">
+    <div class="featured-art">
+      <div class="featured-art-bg zine-bg">
+        <span class="featured-art-label">Illustration</span>
+        <div class="featured-art-decor" aria-hidden="true">II</div>
+      </div>
+    </div>
+    <div class="featured-info">
+      <div class="featured-num" aria-hidden="true">02</div>
+      <h3 class="featured-title reveal"><em>Cosmic Cat</em><br />Stargazing Zine</h3>
+      <p class="featured-desc reveal">An eight-fold illustrated zine created for Cool Cat Collective, selected for their international zine fest. A gentle cosmic companion for first-time stargazers — part narrative, part illustration, entirely enchanting. Proof that the most transportive things can unfold in just eight folded pages.</p>
+      <div>
+        <span class="featured-tag">Illustration</span>
+        <span class="featured-tag">Zine Design</span>
+        <span class="featured-tag">International</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="featured-piece">
+    <div class="featured-art">
+      <div class="featured-art-bg valkyrie-bg">
+        <span class="featured-art-label">Digital Art</span>
+        <div class="featured-art-decor" aria-hidden="true">III</div>
+      </div>
+    </div>
+    <div class="featured-info">
+      <div class="featured-num" aria-hidden="true">03</div>
+      <h3 class="featured-title reveal"><em>TEDxBIT</em><br />Noida Identity</h3>
+      <p class="featured-desc reveal">As organiser, licensee, and design head, Mansi built the complete visual identity for TEDxBIT Noida — from branding and stage design to all communications. An end-to-end creative direction project that united a community of thinkers, speakers, and dreamers under one visual language.</p>
+      <div>
+        <span class="featured-tag">Brand Identity</span>
+        <span class="featured-tag">Event Design</span>
+        <span class="featured-tag">2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESS
+     ============================================================ -->
+<section id="process" aria-labelledby="process-title">
+  <div class="section-label">How I Work</div>
+  <h2 class="section-title reveal" id="process-title">The Creative<br /><em>Process</em></h2>
+
+  <div class="process-grid">
+    <div class="process-step reveal" data-num="01">
+      <div class="process-icon"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i></div>
+      <h3 class="process-step-title"><em>Concept</em> &amp; Feeling</h3>
+      <p class="process-step-text">Every piece begins not with a sketch but with a feeling — an intuition about what the work must hold. I sit with the idea until it has enough weight to be made.</p>
+    </div>
+    <div class="process-step reveal" data-num="02">
+      <div class="process-icon"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></div>
+      <h3 class="process-step-title"><em>Research</em> &amp; Reference</h3>
+      <p class="process-step-text">I build visual libraries, draw from mythology and nature, and trace the lineage of ideas that have moved people before. Context and history inform every stroke.</p>
+    </div>
+    <div class="process-step reveal" data-num="03">
+      <div class="process-icon"><i class="fa-regular fa-circle-dot" aria-hidden="true"></i></div>
+      <h3 class="process-step-title"><em>Iteration</em> &amp; Refinement</h3>
+      <p class="process-step-text">I work in layers — sketching, discarding, rebuilding. The final image earns its stillness through revision. What looks effortless is usually the eighth attempt.</p>
+    </div>
+    <div class="process-step reveal" data-num="04">
+      <div class="process-icon"><i class="fa-regular fa-eye" aria-hidden="true"></i></div>
+      <h3 class="process-step-title"><em>Release</em> &amp; Reflection</h3>
+      <p class="process-step-text">A piece is finished when it becomes its own thing — when it no longer needs me to explain it. Then I let it go into the world to mean something to someone else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services" aria-labelledby="services-title">
+  <div class="section-label">Commissions &amp; Collaborations</div>
+  <h2 class="section-title reveal" id="services-title">What I<br /><em>Offer</em></h2>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fa-regular fa-image" aria-hidden="true"></i></div>
+      <h3 class="service-title"><em>Illustration</em></h3>
+      <p class="service-desc">Original illustrations for editorial, publishing, packaging, and personal projects. Hand-drawn, digital, or mixed media.</p>
+      <ul class="service-list" aria-label="Illustration services">
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Editorial Illustration</li>
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Book &amp; Publication Art</li>
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Zine &amp; Print</li>
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Digital &amp; Procreate Art</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fa-regular fa-object-group" aria-hidden="true"></i></div>
+      <h3 class="service-title"><em>Brand</em> Identity</h3>
+      <p class="service-desc">Cohesive visual identities for brands, events, and organisations. From logo to full design system.</p>
+      <ul class="service-list" aria-label="Brand identity services">
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Logo &amp; Brand Marks</li>
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Visual Language Systems</li>
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Social Media Design</li>
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Event &amp; Campaign Visuals</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fa-regular fa-hand-sparkles" aria-hidden="true"></i></div>
+      <h3 class="service-title"><em>Fine Art</em> Commissions</h3>
+      <p class="service-desc">Bespoke paintings and drawings created with intention and care. Each commission is a collaboration.</p>
+      <ul class="service-list" aria-label="Fine art commission services">
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Portrait Commissions</li>
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Conceptual Paintings</li>
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Mixed Media Works</li>
+        <li><i class="fa-solid fa-circle" aria-hidden="true"></i> Gallery-Ready Pieces</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXHIBITIONS
+     ============================================================ -->
+<section id="exhibitions" aria-labelledby="exhibitions-title">
+  <div class="section-label">Exhibitions &amp; Achievements</div>
+  <h2 class="section-title reveal" id="exhibitions-title">A Record<br /><em>of Presence</em></h2>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">January 2025</div>
+      <h3 class="timeline-title">Stainless Gallery — <em>Group Exhibition</em></h3>
+      <div class="timeline-venue">Stainless Gallery, New Delhi, India</div>
+      <p class="timeline-desc">Exhibited The Chrysalis Collection — a three-part painting series exploring transformation and quiet growth. Curated by Ipshita Panda, guided by meetu kapur, Head of Gallery.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2025</div>
+      <h3 class="timeline-title">Silsila 2025 — <em>Art Exhibition</em></h3>
+      <div class="timeline-venue">Lokayata Art Gallery, New Delhi, India</div>
+      <p class="timeline-desc">Two paintings showcased at this three-day exhibition — a celebration of creativity, connection, and artistic expression. Curated by Ipshita Panda.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024</div>
+      <h3 class="timeline-title">Cool Cat Collective — <em>International Zine Fest</em></h3>
+      <div class="timeline-venue">International</div>
+      <p class="timeline-desc">An original eight-fold illustrated zine selected for exhibition and distribution at Cool Cat Collective's international zine festival.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Jul – Oct 2025</div>
+      <h3 class="timeline-title">TEDxBIT Noida — <em>Design Head &amp; Organiser</em></h3>
+      <div class="timeline-venue">Noida, Uttar Pradesh, India</div>
+      <p class="timeline-desc">Held the TEDx Organiser License, curated the speaker lineup, and led the complete visual identity design for TEDxBIT Noida.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">May – Aug 2024</div>
+      <h3 class="timeline-title">Gameskraft — <em>Graphic Design Internship</em></h3>
+      <div class="timeline-venue">Bengaluru, Karnataka, India</div>
+      <p class="timeline-desc">Developed visual identity through graphic design and motion graphics — creating brand decks, social media content, and internal communication visuals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     ============================================================ -->
+<section id="skills" aria-labelledby="skills-title">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title reveal" id="skills-title">Tools &amp; <em>Craft</em></h2>
+  <div class="skills-wrap" role="list">
+    <span class="skill-pill highlight reveal" role="listitem">Adobe Creative Suite</span>
+    <span class="skill-pill highlight reveal" role="listitem">Illustration</span>
+    <span class="skill-pill highlight reveal" role="listitem">Digital Art</span>
+    <span class="skill-pill reveal" role="listitem">Adobe Illustrator</span>
+    <span class="skill-pill reveal" role="listitem">Adobe Photoshop</span>
+    <span class="skill-pill reveal" role="listitem">After Effects</span>
+    <span class="skill-pill reveal" role="listitem">Adobe Animate</span>
+    <span class="skill-pill reveal" role="listitem">Motion Graphics</span>
+    <span class="skill-pill reveal" role="listitem">Branding &amp; Identity</span>
+    <span class="skill-pill reveal" role="listitem">Visual Storytelling</span>
+    <span class="skill-pill reveal" role="listitem">Graphic Design</span>
+    <span class="skill-pill reveal" role="listitem">Logo Design</span>
+    <span class="skill-pill reveal" role="listitem">2D Animation</span>
+    <span class="skill-pill reveal" role="listitem">TouchDesigner</span>
+    <span class="skill-pill reveal" role="listitem">Procreate</span>
+    <span class="skill-pill reveal" role="listitem">Social Media Design</span>
+    <span class="skill-pill reveal" role="listitem">Creative Problem Solving</span>
+    <span class="skill-pill reveal" role="listitem">Presentations</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIAL
+     ============================================================ -->
+<section id="testimonials" aria-label="Artist philosophy">
+  <blockquote class="testimonial-quote reveal">
+    "I have always been incredibly intrigued by the state of Chrysalis — where the caterpillar is neither itself nor a butterfly yet."
+  </blockquote>
+  <p class="testimonial-attr">— <span>Mansi Gupta</span>, on The Chrysalis Collection, Stainless Gallery 2025</p>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="contact-info">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title reveal" id="contact-title">Let's Make<br /><em>Something</em><br />Together.</h2>
+    <a href="mailto:hello@mansigupta.art" class="contact-email reveal" aria-label="Send email to Mansi Gupta">
+      hello@mansigupta.art
+    </a>
+    <p class="about-bio reveal" style="color:rgba(245,240,234,0.5); max-width:380px;">
+      Whether you have a commission in mind, a collaboration to propose, or simply want to say something about the work — every conversation is welcome.
+    </p>
+    <div class="contact-socials" aria-label="Social media links">
+      <a href="https://www.linkedin.com/in/mansi-gupta-6b8ab7229/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+      </a>
+      <a href="#" class="social-link" aria-label="Instagram">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+      </a>
+      <a href="#" class="social-link" aria-label="Behance">
+        <i class="fa-brands fa-behance" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <form aria-label="Commission request form" onsubmit="handleFormSubmit(event)">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Commission / Collaboration / General" />
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit" aria-label="Send message">
+        Send Message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer role="contentinfo">
+  <div class="footer-logo">Mansi Gupta</div>
+  <nav aria-label="Footer navigation">
+    <ul class="footer-nav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Works</a></li>
+      <li><a href="#exhibitions">Exhibitions</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="footer-copy">
+    <i class="fa-regular fa-copyright" aria-hidden="true"></i> 2025 Mansi Gupta. All rights reserved.
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   CURSOR
+   ============================================================ */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a, button, .gallery-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    cursorRing.style.width = '60px'; cursorRing.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '8px'; cursor.style.height = '8px';
+    cursorRing.style.width = '36px'; cursorRing.style.height = '36px';
+  });
+});
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+window.addEventListener('load', () => {
+  const bar = document.getElementById('loader-bar');
+  const pct = document.getElementById('loader-pct');
+  let p = 0;
+  bar.style.width = '100%';
+  const interval = setInterval(() => {
+    p += 2;
+    pct.textContent = Math.min(p, 100);
+    if (p >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        gsap.to('#loader', {
+          opacity: 0, duration: 0.8,
+          onComplete: () => {
+            document.getElementById('loader').style.display = 'none';
+            initHero();
+          }
+        });
+      }, 200);
+    }
+  }, 18);
+});
+
+/* ============================================================
+   THREE.JS — HERO BUTTERFLY SCENE
+   ============================================================ */
+function initHero() {
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 8;
+
+  // Ambient + directional light
+  scene.add(new THREE.AmbientLight(0xf5e8d0, 0.6));
+  const dirLight = new THREE.DirectionalLight(0xc8a96e, 1.2);
+  dirLight.position.set(5, 8, 5);
+  scene.add(dirLight);
+  const backLight = new THREE.DirectionalLight(0x9e5a6a, 0.4);
+  backLight.position.set(-5, -3, -5);
+  scene.add(backLight);
+
+  // ---- Background particles ----
+  const partGeo = new THREE.BufferGeometry();
+  const count = 600;
+  const pos = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    pos[i*3]   = (Math.random()-0.5)*30;
+    pos[i*3+1] = (Math.random()-0.5)*20;
+    pos[i*3+2] = (Math.random()-0.5)*15;
+  }
+  partGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const partMat = new THREE.PointsMaterial({ color: 0xc8a96e, size: 0.04, transparent: true, opacity: 0.5 });
+  scene.add(new THREE.Points(partGeo, partMat));
+
+  // ---- Butterflies ----
+  const butterflies = [];
+  const bfCount = 18;
+
+  function createWing(side) {
+    const shape = new THREE.Shape();
+    const s = side === 'left' ? 1 : -1;
+    shape.moveTo(0, 0);
+    shape.bezierCurveTo(s*0.8, 0.3, s*1.2, 0.9, s*0.5, 0.9);
+    shape.bezierCurveTo(s*0.1, 0.9, 0, 0.5, 0, 0);
+    shape.bezierCurveTo(s*0.2, -0.4, s*0.7, -0.6, s*0.4, -0.5);
+    shape.bezierCurveTo(s*0.1, -0.4, 0, -0.2, 0, 0);
+    const geo = new THREE.ShapeGeometry(shape);
+    const colors = [0x9e5a6a, 0xc8a96e, 0x7a8c78, 0xd4a5a5, 0xc9b99a];
+    const col = colors[Math.floor(Math.random() * colors.length)];
+    const mat = new THREE.MeshPhongMaterial({
+      color: col, transparent: true,
+      opacity: 0.55 + Math.random()*0.25,
+      side: THREE.DoubleSide, shininess: 60
+    });
+    return new THREE.Mesh(geo, mat);
+  }
+
+  for (let i = 0; i < bfCount; i++) {
+    const group = new THREE.Group();
+    const lw = createWing('left');
+    const rw = createWing('right');
+    lw.rotation.y = 0.3;
+    rw.rotation.y = -0.3;
+    group.add(lw); group.add(rw);
+    group.position.set(
+      (Math.random()-0.5)*18,
+      (Math.random()-0.5)*12,
+      (Math.random()-0.5)*8
+    );
+    group.rotation.z = Math.random()*Math.PI*2;
+    const sc = 0.3 + Math.random()*0.5;
+    group.scale.setScalar(sc);
+    scene.add(group);
+    butterflies.push({
+      mesh: group, lw, rw,
+      speed: 0.4 + Math.random()*0.6,
+      phase: Math.random()*Math.PI*2,
+      floatAmp: 0.008 + Math.random()*0.012,
+      floatFreq: 0.5 + Math.random()*0.5,
+      path: {
+        cx: group.position.x,
+        cy: group.position.y,
+        rx: 3 + Math.random()*4,
+        ry: 1.5 + Math.random()*2,
+        t: Math.random()*Math.PI*2
+      }
+    });
+  }
+
+  // Mouse parallax
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = -(e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+    butterflies.forEach(b => {
+      b.path.t += 0.003 * b.speed;
+      b.mesh.position.x = b.path.cx + Math.cos(b.path.t) * b.path.rx;
+      b.mesh.position.y = b.path.cy + Math.sin(b.path.t*0.7) * b.path.ry + Math.sin(t*b.floatFreq + b.phase)*0.3;
+      const flapAngle = 0.5 + Math.sin(t * 4 * b.speed + b.phase) * 0.5;
+      b.lw.rotation.y = flapAngle * 1.1;
+      b.rw.rotation.y = -flapAngle * 1.1;
+      b.mesh.rotation.z = Math.sin(t*0.5 + b.phase)*0.15;
+    });
+    camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.03;
+    camera.position.y += (mouseY * 0.3 - camera.position.y) * 0.03;
+    camera.lookAt(scene.position);
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // Hero entrance animation
+  gsap.to('.hero-eyebrow', { opacity: 1, y: 0, duration: 1.2, delay: 0.3, ease: 'power3.out' });
+  gsap.to('.hero-name', { opacity: 1, y: 0, duration: 1.4, delay: 0.5, ease: 'power3.out' });
+  gsap.to('.hero-tagline', { opacity: 1, y: 0, duration: 1.2, delay: 0.8, ease: 'power3.out' });
+  gsap.to('.hero-cta', { opacity: 1, y: 0, duration: 1, delay: 1.1, ease: 'power3.out' });
+  gsap.to('.hero-scroll-indicator', { opacity: 1, duration: 1, delay: 1.5 });
+}
+
+/* ============================================================
+   2D BUTTERFLY CANVAS (FOLLOWING CURSOR)
+   ============================================================ */
+(function() {
+  const canvas = document.getElementById('butterfly-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  let trail = [];
+  let mX = window.innerWidth/2, mY = window.innerHeight/2;
+  document.addEventListener('mousemove', e => { mX = e.clientX; mY = e.clientY; });
+
+  function drawButterfly(ctx, x, y, size, alpha, rotation) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.globalAlpha = alpha;
+    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, size);
+    gradient.addColorStop(0, 'rgba(200,169,110,0.6)');
+    gradient.addColorStop(1, 'rgba(158,90,106,0)');
+    ctx.fillStyle = gradient;
+    // Wing shapes
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.bezierCurveTo(-size*0.8, -size*0.3, -size*1.2, -size*0.9, -size*0.5, -size*0.9);
+    ctx.bezierCurveTo(-size*0.1, -size*0.9, 0, -size*0.5, 0, 0);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.bezierCurveTo(size*0.8, -size*0.3, size*1.2, -size*0.9, size*0.5, -size*0.9);
+    ctx.bezierCurveTo(size*0.1, -size*0.9, 0, -size*0.5, 0, 0);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    trail.push({ x: mX, y: mY, t: Date.now(), size: 8 });
+    if (trail.length > 20) trail.shift();
+    trail.forEach((p, i) => {
+      const age = (Date.now() - p.t) / 1500;
+      if (age < 1) {
+        const alpha = (1 - age) * 0.18;
+        drawButterfly(ctx, p.x, p.y, p.size * (1 + age), alpha, age * Math.PI);
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ============================================================
+   GSAP SCROLL ANIMATIONS
+   ============================================================ */
+gsap.registerPlugin(ScrollTrigger);
+
+// Generic reveals
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.fromTo(el,
+    { opacity: 0, y: 50 },
+    { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+    }
+  );
+});
+document.querySelectorAll('.reveal-left').forEach(el => {
+  gsap.fromTo(el,
+    { opacity: 0, x: -60 },
+    { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+    }
+  );
+});
+document.querySelectorAll('.reveal-right').forEach(el => {
+  gsap.fromTo(el,
+    { opacity: 0, x: 60 },
+    { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+    }
+  );
+});
+
+// Staggered gallery items
+gsap.fromTo('.gallery-item',
+  { opacity: 0, y: 60 },
+  { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+    scrollTrigger: { trigger: '.masonry-grid', start: 'top 80%' }
+  }
+);
+
+// Skills stagger
+gsap.fromTo('.skill-pill',
+  { opacity: 0, y: 20 },
+  { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: 'power2.out',
+    scrollTrigger: { trigger: '.skills-wrap', start: 'top 85%' }
+  }
+);
+
+// Timeline stagger
+gsap.fromTo('.timeline-item',
+  { opacity: 0, x: -30 },
+  { opacity: 1, x: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
+    scrollTrigger: { trigger: '.timeline', start: 'top 80%' }
+  }
+);
+
+// Featured pieces
+gsap.fromTo('.featured-info',
+  { opacity: 0, x: 40 },
+  { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out',
+    scrollTrigger: { trigger: '#featured', start: 'top 70%' }
+  }
+);
+
+// Chrysalis title parallax
+gsap.to('.chrysalis-bg-text', {
+  y: -100,
+  scrollTrigger: { trigger: '#chrysalis', start: 'top bottom', end: 'bottom top', scrub: 1 }
+});
+
+// About visual parallax
+gsap.to('.about-portrait', {
+  y: -50,
+  scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: 1.5 }
+});
+
+// Process steps stagger
+gsap.fromTo('.process-step',
+  { opacity: 0, y: 40 },
+  { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out',
+    scrollTrigger: { trigger: '.process-grid', start: 'top 80%' }
+  }
+);
+
+// Service cards
+gsap.fromTo('.service-card',
+  { opacity: 0, y: 30 },
+  { opacity: 1, y: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
+    scrollTrigger: { trigger: '.services-grid', start: 'top 80%' }
+  }
+);
+gsap.from("#navbar",{
+  y:-80,
+  opacity:0,
+  duration:1.2,
+  ease:"power4.out"
+});
+
+/* ============================================================
+   FORM SUBMISSION TO GOOGLE SHEETS - WORKING VERSION
+   ============================================================ */
+function handleFormSubmit(e) {
+  e.preventDefault();
+  
+  // Get form data
+  const formData = {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    subject: document.getElementById('subject').value || 'No subject',
+    message: document.getElementById('message').value
+  };
+  
+  const submitBtn = e.target.querySelector('.form-submit');
+  const originalText = submitBtn.innerHTML;
+  
+  // Show loading state
+  submitBtn.innerHTML = 'Sending...';
+  submitBtn.disabled = true;
+  
+  // Your Google Apps Script Web App URL
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbzK631C31S-Gp_w4FS8vMhr1y2S9ge8bl8ZOsbHvFboDLc7PCXim79n_EmD95pWCEOMeQ/exec';
+  
+  console.log('Sending to:', scriptURL);
+  console.log('Form data:', formData);
+  
+  // Use no-cors mode - this will work but we can't see the response
+  fetch(scriptURL, {
+    method: 'POST',
+    mode: 'no-cors', // This bypasses CORS
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(formData)
+  })
+  .then(() => {
+    // With no-cors, we can't read the response, so we assume success
+    console.log('Request sent successfully (no-cors mode)');
+    
+    // Show success message to user
+    submitBtn.innerHTML = '✓ Message Sent';
+    submitBtn.style.background = 'var(--gold)';
+    submitBtn.style.color = 'var(--ink)';
+    
+    // Reset form
+    e.target.reset();
+    
+    // Optional: Show success message
+    alert('Message sent successfully! You will receive a confirmation email shortly.');
+  })
+  .catch(error => {
+    console.error('Fetch error:', error);
+    
+    submitBtn.innerHTML = '✗ Error - Try Again';
+    submitBtn.style.background = '#d4a5a5';
+    submitBtn.style.color = 'var(--ink)';
+    
+    alert('Network error. Please try again or email directly at hello@mansigupta.art');
+  })
+  .finally(() => {
+    // Reset button after 3 seconds
+    setTimeout(() => {
+      submitBtn.innerHTML = originalText;
+      submitBtn.style.background = '';
+      submitBtn.style.color = '';
+      submitBtn.disabled = false;
+    }, 3000);
+  });
+}
+
+/* ============================================================
+   SMOOTH SCROLL FOR NAV
+   ============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+
+/* ============================================================
+   NAVBAR BEHAVIOR
+   ============================================================ */
+
+const navbar = document.getElementById("navbar");
+const toggle = document.getElementById("nav-toggle");
+const menu = document.getElementById("nav-menu");
+const links = document.querySelectorAll("#nav-menu a");
+
+/* scroll shrink */
+
+window.addEventListener("scroll", () => {
+
+  if(window.scrollY > 60){
+    navbar.classList.add("scrolled");
+  }else{
+    navbar.classList.remove("scrolled");
+  }
+
+});
+
+/* mobile toggle */
+
+toggle.addEventListener("click", (e) => {
+  e.preventDefault();
+  menu.classList.toggle("open");
+  toggle.classList.toggle("active");
+});
+
+/* close menu when clicking link */
+
+links.forEach(link => {
+  link.addEventListener("click", () => {
+    menu.classList.remove("open");
+    toggle.classList.remove("active");
+  });
+});
+
+/* close menu when clicking outside */
+
+document.addEventListener("click", (e) => {
+  const isClickInsidemenu = menu.contains(e.target);
+  const isClickInsidetoggle = toggle.contains(e.target);
+  
+  if (!isClickInsidemenu && !isClickInsidetoggle && menu.classList.contains("open")) {
+    menu.classList.remove("open");
+    toggle.classList.remove("active");
+  }
+});
+
+/* close menu on escape key */
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.classList.contains("open")) {
+    menu.classList.remove("open");
+    toggle.classList.remove("active");
+  }
+});
+
+
+
+
+/* ============================================================
+   ACTIVE NAV LINK
+   ============================================================ */
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+
+  let current = "";
+
+  sections.forEach(section => {
+
+    const sectionTop = section.offsetTop - 120;
+
+    if(pageYOffset >= sectionTop){
+      current = section.getAttribute("id");
+    }
+
+  });
+
+  links.forEach(a => {
+
+    a.classList.remove("active");
+
+    if(a.getAttribute("href") === "#" + current){
+      a.classList.add("active");
+    }
+
+  });
+
+});
+
+
+</script>
+</body>
+</html>
